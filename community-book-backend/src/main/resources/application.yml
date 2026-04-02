@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+
+
+spring:
+  application:
+    name: community-book-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/community_book?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  # 如果你把 Mapper XML 放到 resources/mapper 下，这里可配；本项目使用注解SQL，不需要
+
+app:
+  jwt:
+    secret: "CHANGE_ME_TO_A_LONG_RANDOM_SECRET_32+"
+    expire-days: 7
+  file:
+    # 上传目录（相对路径：项目根目录/files）
+    upload-dir: "./files"
+    # 访问前缀：最终访问示例 http://localhost:8080/files/xxx.jpg
+    url-prefix: "/files/"
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger
+
+
